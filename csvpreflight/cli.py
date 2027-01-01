@@ -14,10 +14,26 @@ class UnknownEncodingError(ValueError):
 
 def add_arguments(parser):
     parser.add_argument("path", type=Path, help="CSV to check")
-    parser.add_argument("--encoding", default="utf-8-sig", metavar="NAME",
-                        help="File encoding (default: utf-8-sig)")
-    parser.add_argument("--required", action="append", default=[], metavar="COLUMN")
-    parser.add_argument("--unique", action="append", default=[], metavar="COLUMN")
+    parser.add_argument(
+        "--encoding",
+        default="utf-8-sig",
+        metavar="NAME",
+        help="File encoding (default: utf-8-sig)",
+    )
+    parser.add_argument(
+        "--required",
+        action="append",
+        default=[],
+        metavar="COLUMN",
+        help="Report blank values in this column. Repeat for more columns.",
+    )
+    parser.add_argument(
+        "--unique",
+        action="append",
+        default=[],
+        metavar="COLUMN",
+        help="Report duplicate values in this column. Repeat for more columns.",
+    )
 
 
 def check(path, *, encoding="utf-8-sig", **rules):
